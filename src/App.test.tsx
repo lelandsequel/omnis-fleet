@@ -6,6 +6,7 @@ import { CLAUDE_FLEET_TOOLS } from './engine/claudeTools';
 import { runOmnisCommand, verifyReceiptChain } from './engine/omnisControl';
 import { evaluateFleetRules, evaluateTruckWithPrism } from './engine/prismFleet';
 import { advanceFleetTick, injectLiveIncident } from './engine/simulation';
+import { computeAzConsultingModel } from './engine/azSafetyModel';
 
 describe('OMNIS Fleet v2 — PRISM, Rule Gate, Live Sim, Claude Tools & Receipt Chain', () => {
   it('computes PRISM expected-loss relief savings and FSMA rule triggers for CM-418', () => {
@@ -78,5 +79,26 @@ describe('OMNIS Fleet v2 — PRISM, Rule Gate, Live Sim, Claude Tools & Receipt 
     // Switch to My Accounts (Sales Director view)
     fireEvent.click(screen.getByRole('button', { name: 'My Accounts' }));
     expect(screen.getByText("Terrible's Convenience Group")).toBeTruthy();
+
+    // Switch to AZ Safety & OT consulting view and resolve live AZ-114 risk
+    fireEvent.click(screen.getByRole('button', { name: /AZ Safety & OT/i }));
+    expect(screen.getByText('Safety, Overtime & Turnover Control Plane')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Resolve AZ Risks/i }));
+    expect(screen.getByText('AZ-01 All Clear')).toBeTruthy();
+  });
+
+  it('computes PRISM Arizona Safety, Overtime & Turnover optimization with positive net ROI', () => {
+    const res = computeAzConsultingModel({
+      fleetSize: 60,
+      currentBaseHourly: 28,
+      avgWeeklyHours: 54,
+      currentTurnoverPct: 62,
+      avgSafetyClaimUsd: 26_000,
+    });
+    expect(res.recommendedBaseHourly).toBeGreaterThanOrEqual(30.5);
+    expect(res.recommendedBonusPool).toBeGreaterThanOrEqual(6_000);
+    expect(res.projectedTurnoverPct).toBeLessThan(40);
+    expect(res.netAnnualSavings).toBeGreaterThan(0);
+    expect(res.claimsAvoidedPerYear).toBeGreaterThan(5);
   });
 });

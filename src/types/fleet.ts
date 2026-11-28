@@ -1,4 +1,4 @@
-export type FleetView = 'command' | 'accounts' | 'control';
+export type FleetView = 'command' | 'accounts' | 'az_safety' | 'control';
 
 export type TruckStatus = 'on_time' | 'eta_risk' | 'temp_excursion' | 'resolved' | 'standby';
 

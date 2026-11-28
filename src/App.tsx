@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccountsView } from './components/AccountsView';
+import { AzSafetyView } from './components/AzSafetyView';
 import { ClaudeBridgeModal } from './components/ClaudeBridgeModal';
 import { FleetMap } from './components/FleetMap';
 import { OmnisConsole } from './components/OmnisConsole';
@@ -39,7 +40,10 @@ declare global {
 }
 
 export default function App() {
-  const [view, setView] = useState<FleetView>('command');
+  const [view, setView] = useState<FleetView>(() => {
+    const p = new URLSearchParams(window.location.search).get('tab');
+    return p === 'az' || p === 'az_safety' ? 'az_safety' : 'command';
+  });
   const [trucks, setTrucks] = useState<Truck[]>(() => createInitialFleet());
   const [selectedTruckId, setSelectedTruckId] = useState<string>('cm-418');
   const [receipts, setReceipts] = useState<VerifiedReceipt[]>([]);
@@ -347,6 +351,8 @@ export default function App() {
             />
           )}
 
+          {view === 'az_safety' && <AzSafetyView />}
+
           {view === 'control' && (
             <OmnisConsole
               entries={entries}
@@ -367,6 +373,9 @@ export default function App() {
         </button>
         <button type="button" className={view === 'accounts' ? 'active' : ''} onClick={() => setView('accounts')}>
           My Accounts
+        </button>
+        <button type="button" className={view === 'az_safety' ? 'active' : ''} onClick={() => setView('az_safety')}>
+          AZ Safety &amp; OT
         </button>
         <button type="button" className={view === 'control' ? 'active' : ''} onClick={() => setView('control')}>
           OMNIS Control

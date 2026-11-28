@@ -901,9 +901,9 @@ button:disabled {
   bottom: 0;
   transform: translateX(-50%);
   z-index: 30;
-  width: min(560px, 100%);
+  width: min(680px, 100%);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
@@ -1114,4 +1114,433 @@ button:disabled {
   .console-head-actions {
     flex-wrap: wrap;
   }
+}
+
+/* AZ-01 Safety, Overtime & Turnover Consulting View */
+.az-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding-bottom: 5rem;
+}
+
+.az-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.az-title {
+  margin: 0.18rem 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.az-sub {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+.az-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.az-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 860px) {
+  .az-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.az-unit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .az-unit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.az-unit-card {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.az-unit-card.critical {
+  border-color: rgba(239, 68, 68, 0.42);
+}
+
+.az-unit-card.warning {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.az-unit-card.protected {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.az-unit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.az-unit-id {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.az-unit-driver {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.az-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.az-badge.critical {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.az-badge.warning {
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.az-badge.protected {
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.az-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #070709;
+}
+
+.az-m-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.az-m-val {
+  display: block;
+  margin-top: 0.14rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.az-m-val.green,
+.az-big-val.green {
+  color: var(--emerald);
+}
+
+.az-m-val.amber {
+  color: var(--amber);
+}
+
+.az-m-val.red {
+  color: #f87171;
+}
+
+.az-unit-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.az-unit-meta strong {
+  color: var(--text);
+}
+
+.az-action-box {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #0a0a0c;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.az-action-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.az-action-head .amber {
+  color: var(--amber);
+}
+
+.az-action-box p {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+.az-resolved-box {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.06);
+  font-size: 0.76rem;
+  color: #d1fae5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.az-receipt-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--emerald);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.az-calc-panel {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.az-calc-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.az-calc-head h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.02rem;
+}
+
+.az-calc-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.18fr;
+  gap: 1rem;
+}
+
+@media (max-width: 860px) {
+  .az-calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.az-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.az-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.58rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #09090b;
+}
+
+.az-slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  color: var(--text-dim);
+}
+
+.az-slider-top strong {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.az-slider-row input[type='range'] {
+  width: 100%;
+  accent-color: var(--emerald);
+}
+
+.az-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.az-rec-card {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, #0b0b0e 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.az-rec-headline {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.az-rec-sub {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.az-pool-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.az-pool-list strong {
+  color: var(--text);
+}
+
+.az-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.az-stat-box {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #09090b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.az-stat-box.accent {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.az-big-val {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.az-m-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.az-impact-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #08080a;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.az-impact-strip strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  color: var(--emerald);
+}
+
+.az-table-wrap {
+  overflow-x: auto;
+}
+
+.az-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.77rem;
+}
+
+.az-table th,
+.az-table td {
+  text-align: left;
+  padding: 0.58rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.az-table th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.az-table td {
+  color: var(--text-dim);
+}
+
+.az-table td strong {
+  color: var(--text);
 }
