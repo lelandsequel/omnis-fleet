@@ -282,31 +282,33 @@ export default function App() {
         </div>
       )}
 
-      {/* Executive KPI Strip */}
-      <section className="kpi-strip" aria-label="Division live metrics">
-        <div className="kpi-card">
-          <span className="tele-label">On-Time Rate</span>
-          <strong className={metrics.onTimePct >= 95 ? 'val-emerald' : 'val-amber'}>{metrics.onTimePct.toFixed(1)}%</strong>
-          <span className="tele-sub">{metrics.activeCount}/{metrics.totalTrucks} units rolling</span>
-        </div>
-        <div className="kpi-card">
-          <span className="tele-label">Cold-Chain</span>
-          <strong className={metrics.coldAlerts > 0 ? 'val-crimson' : 'val-emerald'}>
-            {metrics.coldAlerts > 0 ? `${metrics.coldAlerts} Alert` : 'All In Spec'}
-          </strong>
-          <span className="tele-sub">FSMA 41°F chilled gate</span>
-        </div>
-        <div className="kpi-card">
-          <span className="tele-label">Stores at Risk</span>
-          <strong className={metrics.atRiskStops > 0 ? 'val-amber' : 'val-emerald'}>{metrics.atRiskStops}</strong>
-          <span className="tele-sub">Proactive Sales watch</span>
-        </div>
-        <div className="kpi-card">
-          <span className="tele-label">Protected Today</span>
-          <strong className="val-emerald">${metrics.totalSaved.toLocaleString()}</strong>
-          <span className="tele-sub">{receipts.length} verified actions</span>
-        </div>
-      </section>
+      {/* Executive KPI Strip (hidden on AZ Consulting view which renders its own focused 3-metric strip) */}
+      {view !== 'az_safety' && (
+        <section className="kpi-strip" aria-label="Division live metrics">
+          <div className="kpi-card">
+            <span className="tele-label">On-Time Rate</span>
+            <strong className={metrics.onTimePct >= 95 ? 'val-emerald' : 'val-amber'}>{metrics.onTimePct.toFixed(1)}%</strong>
+            <span className="tele-sub">{metrics.activeCount}/{metrics.totalTrucks} units rolling</span>
+          </div>
+          <div className="kpi-card">
+            <span className="tele-label">Cold-Chain</span>
+            <strong className={metrics.coldAlerts > 0 ? 'val-crimson' : 'val-emerald'}>
+              {metrics.coldAlerts > 0 ? `${metrics.coldAlerts} Alert` : 'All In Spec'}
+            </strong>
+            <span className="tele-sub">FSMA 41°F chilled gate</span>
+          </div>
+          <div className="kpi-card">
+            <span className="tele-label">Stores at Risk</span>
+            <strong className={metrics.atRiskStops > 0 ? 'val-amber' : 'val-emerald'}>{metrics.atRiskStops}</strong>
+            <span className="tele-sub">Proactive Sales watch</span>
+          </div>
+          <div className="kpi-card">
+            <span className="tele-label">Protected Today</span>
+            <strong className="val-emerald">${metrics.totalSaved.toLocaleString()}</strong>
+            <span className="tele-sub">{receipts.length} verified actions</span>
+          </div>
+        </section>
+      )}
 
       {bridgeOpen ? (
         <main className="main">

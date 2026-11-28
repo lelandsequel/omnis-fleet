@@ -80,9 +80,10 @@ describe('OMNIS Fleet v2 — PRISM, Rule Gate, Live Sim, Claude Tools & Receipt 
     fireEvent.click(screen.getByRole('button', { name: 'My Accounts' }));
     expect(screen.getByText("Terrible's Convenience Group")).toBeTruthy();
 
-    // Switch to AZ Safety & OT consulting view and resolve live AZ-114 risk
+    // Switch to AZ Safety & OT consulting view, inspect calculator, then resolve live AZ risks
     fireEvent.click(screen.getByRole('button', { name: /AZ Safety & OT/i }));
-    expect(screen.getByText('Safety, Overtime & Turnover Control Plane')).toBeTruthy();
+    expect(screen.getByText('Safety, Overtime & Turnover')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Live AZ Safety/i }));
     fireEvent.click(screen.getByRole('button', { name: /Resolve AZ Risks/i }));
     expect(screen.getByText('AZ-01 All Clear')).toBeTruthy();
   });
