@@ -1,4 +1,7 @@
 node_modules
 dist
 demo
+coremark-meeting-pack/
 .DS_Store
+.env*
+!.env.example
